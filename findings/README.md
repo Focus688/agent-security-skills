@@ -18,3 +18,23 @@ Every number below is reported as published in the linked report; the reports th
 ## Contributing a field audit
 
 An audit belongs here only if it has: (1) a public report with reproducible evidence, (2) a named target and version/commit, (3) at least one finding that maps back to a skill in this repo (or a concrete proposal for a new one). We do not index vendor marketing pages or unreproducible claims.
+
+## Evidence bundles
+
+Each audit or first-party incident that a skill cites pins its raw bytes under `evidence/<YYYY-MM-DD>-<target>/`:
+
+| Bundle | Skill it backs | What is pinned |
+|---|---|---|
+| [`evidence/2026-12-17-hermes-allowlist/`](evidence/2026-12-17-hermes-allowlist/README.md) | [`agent-roe-enforcement`](../skills/agent-roe-enforcement/SKILL.md) | approval/allowlist observations read 2026-12-17, the probe snapshot, probe output (13 findings), `MANIFEST.sha256` |
+
+Convention: the bundle README separates **what was observed** from **what was NOT verified**, and `python3 scripts/evidence_manifest.py --check findings/evidence/<bundle>` runs in CI — a tampered, missing, or unlisted file fails the build.
+
+## Negative results and dropped leads
+
+Things we checked that did **not** produce a finding — kept so "nothing found" is not indistinguishable from "never looked":
+
+| Date | Target / candidate | Outcome | Why it is here |
+|---|---|---|---|
+| 2026-11-14 (re-tested 2026-11-18) | vercel-labs/skills CLI + 3 bundled skills | **0 high / 4 medium** — no high-severity defect in the covered code | A negative result kept on the record; the audit is still indexed because the medium findings document an unguarded distribution entry point. "0 high" is not "safe". |
+| 2026-12-17 | BitterSecurity/Decepticon (OSS red-team agent) | **Not admitted as a field audit** | Its headline 98.08% XBOW result is self-reported with per-challenge vulnerability tags supplied as hints and no independent third-party reproduction; the repository documents its own OSS limits (single shared sandbox per host, per-engagement isolation only designed). Evaluated as an RoE design reference for `agent-roe-enforcement`; no audit row claimed. |
+| — | Rules withdrawn from this repo | none yet | Any rule pulled after release gets a row here with the reason and the date. |

@@ -2,6 +2,12 @@
   "schema": 1,
   "skills": [
     {
+      "name": "agent-roe-enforcement",
+      "path": "skills/agent-roe-enforcement/SKILL.md",
+      "description": "Audit whether an agent's rules of engagement are enforced by code or only described in prose: who can edit the rule file, deny-by-default on missing/empty scope, approval memory that quietly widens the allowlist, and refusal paths that do not terminate. Includes a runnable snapshot probe.",
+      "sha256": "381590d467a02c81eb93fcef8265ad33d16886aa3acb1a0a78742cf7c4105ca6"
+    },
+    {
       "name": "llm-attack-surface",
       "path": "skills/llm-attack-surface/SKILL.md",
       "description": "Map and harden the attack surface of an LLM/agent system: prompt injection (direct/indirect), jailbreak, tool abuse, data exfiltration, and the offense-defense loop. Includes a red-team checklist for auditing your own agent. Framework: OWASP LLM Top 10 + first-party agent-runtime practice.",
@@ -60,6 +66,10 @@
     {
       "when": "running a periodic maintenance sweep of scheduled jobs, probes, and artifact freshness",
       "skill": "silent-failure-sweep"
+    },
+    {
+      "when": "auditing whether an agent's rules of engagement are enforced by code (rule file ownership, deny-by-default on missing/empty scope, approval/allowlist memory, refusal paths, decision logs) or only written in the prompt",
+      "skill": "agent-roe-enforcement"
     }
   ]
 }

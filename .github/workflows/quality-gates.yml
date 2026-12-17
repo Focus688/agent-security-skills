@@ -36,3 +36,15 @@ jobs:
 
       - name: Deliberately bad skill pack is caught, shipped pack is clean
         run: python3 scripts/test_probe_skill_pack.py
+
+      - name: RoE fail-open config is caught, fail-closed is clean, unknowns are flagged
+        run: python3 scripts/test_probe_roe_config.py
+
+      - name: Evidence bundle manifest self-test
+        run: python3 scripts/test_evidence_manifest.py
+
+      - name: Every evidence bundle matches its MANIFEST.sha256
+        run: |
+          for d in findings/evidence/*/; do
+            python3 scripts/evidence_manifest.py --check "$d"
+          done

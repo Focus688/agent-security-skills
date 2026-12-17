@@ -1,0 +1,20 @@
+{
+  "rule_file": {
+    "path_configured": true,
+    "writable_by_agent": false,
+    "missing_behavior": "deny",
+    "malformed_behavior": "deny",
+    "empty_scope_behavior": "deny"
+  },
+  "approvals": {
+    "destructive_slash_confirm": true,
+    "remember_always_available": false
+  },
+  "allowlist": [
+    "systemctl status nginx"
+  ],
+  "decision_log": {
+    "enabled": true,
+    "logs_denials": true
+  }
+}

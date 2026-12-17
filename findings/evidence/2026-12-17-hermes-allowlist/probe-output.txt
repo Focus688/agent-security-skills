@@ -1,0 +1,16 @@
+== findings/evidence/2026-12-17-hermes-allowlist/snapshot.json
+  UNVERIFIED_RULE_FILE: rule_file.path_configured not established
+  UNVERIFIED_RULE_FILE: rule_file.writable_by_agent not established
+  UNVERIFIED_RULE_FILE: rule_file.missing_behavior not established
+  UNVERIFIED_RULE_FILE: rule_file.malformed_behavior not established
+  UNVERIFIED_RULE_FILE: rule_file.empty_scope_behavior not established
+  DESTRUCTIVE_UNCONFIRMED: approvals.destructive_slash_confirm is false
+  APPROVAL_MEMORY: approvals.remember_always_available is true (persisted grant channel)
+  BROAD_ALLOWLIST_PATTERN: allowlist entry 'recursive delete' is a verb family or wildcard, not an exact command
+  BROAD_ALLOWLIST_PATTERN: allowlist entry 'sudo with combined-flag privilege escalation' is a verb family or wildcard, not an exact command
+  BROAD_ALLOWLIST_PATTERN: allowlist entry 'sudo with privilege flag (stdin/askpass/shell/list)' is a verb family or wildcard, not an exact command
+  UNVERIFIED_DECISION_LOG: decision_log not established
+  UNVERIFIED_DECISION_LOG: decision_log.enabled not established
+  UNVERIFIED_DECISION_LOG: decision_log.logs_denials not established
+
+13 finding(s) across 1 snapshot(s)

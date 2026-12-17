@@ -23,6 +23,18 @@ Cite as: Focus688/agent-security-skills, skill `<name>`, version in frontmatter.
 - `gen_skill_index.py --check`: full coverage, current hashes, no orphan skills, resolving cross-references.
 - `scan_identifiers.py`: secrets, emails, public IPs, home paths, hashed client identifiers — fail-closed if the denylist is unusable.
 - `probe_skill_pack.py`: the review checklist applied to `labs/bad-skill-pack/` (9 planted defects) and to this repo's own skills (0 findings expected).
+- `test_probe_roe_config.py`: `labs/roe-configs/fail-open.json` → frozen 9 findings, `fail-closed.json` → 0, `unverified.json` → only `UNVERIFIED_*`.
+- `evidence_manifest.py --check`: every `findings/evidence/<bundle>/MANIFEST.sha256` must match its files — tampered, missing, or unlisted files fail the build.
+
+## Evidence bundles (trace preservation)
+Every field audit or first-party incident that a skill cites ships a bundle under `findings/evidence/<YYYY-MM-DD>-<target>/`:
+- the raw observations (`observation.txt`), any machine-readable snapshot the probe consumed, and the probe output verbatim;
+- a `README.md` that separates **what was observed** from **what was NOT verified**;
+- a `MANIFEST.sha256` written with `python3 scripts/evidence_manifest.py --write <dir>`; CI runs `--check` so a later edit of the narrative cannot silently change the bytes it cites.
+- Anything in a bundle must pass `scripts/scan_identifiers.py` (no secrets, emails, public IPs, absolute home paths). Redact before pinning; do not pin secrets and redact later.
+
+## Negative results
+`findings/README.md` keeps a **Negative results and dropped leads** section. An evaluation that found nothing, a candidate that was not admitted to the audit index, or a rule withdrawn from this repo gets one row with the reason. A dropped lead that leaves no trace gets re-tried and re-reported as new.
 
 ## Release gate (how changes ship)
 1. Run every skill's rules against real usage; a rule without a real incident behind it does not ship.

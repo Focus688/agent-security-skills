@@ -1,0 +1,21 @@
+{
+  "rule_file": {
+    "path_configured": true,
+    "writable_by_agent": true,
+    "missing_behavior": "allow",
+    "malformed_behavior": "allow",
+    "empty_scope_behavior": "allow"
+  },
+  "approvals": {
+    "destructive_slash_confirm": false,
+    "remember_always_available": true
+  },
+  "allowlist": [
+    "recursive delete",
+    "sudo systemctl *"
+  ],
+  "decision_log": {
+    "enabled": true,
+    "logs_denials": false
+  }
+}

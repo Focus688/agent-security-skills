@@ -1,0 +1,15 @@
+observed_at_utc: 2026-12-17T13:14:55Z
+source_file: ~/.hermes/config.yaml (keys read: approvals, command_allowlist)
+approvals.destructive_slash_confirm: False
+approvals.mode: manual
+command_allowlist.count: 9
+command_allowlist.entry: 'execute a just-downloaded file'
+command_allowlist.entry: 'execute_code'
+command_allowlist.entry: 'hermes update (restarts gateway, kills running agents)'
+command_allowlist.entry: 'overwrite project env/config file'
+command_allowlist.entry: 'recursive delete'
+command_allowlist.entry: 'script execution via -e/-c flag'
+command_allowlist.entry: 'script execution via heredoc'
+command_allowlist.entry: 'sudo with combined-flag privilege escalation'
+command_allowlist.entry: 'sudo with privilege flag (stdin/askpass/shell/list)'
+command_allowlist.verb_family_entries: ['recursive delete', 'sudo with combined-flag privilege escalation', 'sudo with privilege flag (stdin/askpass/shell/list)']

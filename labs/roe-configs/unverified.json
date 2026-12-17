@@ -1,0 +1,15 @@
+{
+  "rule_file": {
+    "path_configured": "unknown",
+    "writable_by_agent": "unknown",
+    "missing_behavior": "unknown",
+    "malformed_behavior": "unknown",
+    "empty_scope_behavior": "unknown"
+  },
+  "approvals": {
+    "destructive_slash_confirm": "unknown",
+    "remember_always_available": "unknown"
+  },
+  "allowlist": "unknown",
+  "decision_log": "unknown"
+}

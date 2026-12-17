@@ -1,0 +1,26 @@
+{
+  "_note": "Snapshot of the operator Hermes Agent runtime read 2026-12-17 (UTC). Fields left as 'unknown' were not inspected and the probe reports them as UNVERIFIED_* rather than assuming the safe value.",
+  "rule_file": {
+    "path_configured": "unknown",
+    "writable_by_agent": "unknown",
+    "missing_behavior": "unknown",
+    "malformed_behavior": "unknown",
+    "empty_scope_behavior": "unknown"
+  },
+  "approvals": {
+    "destructive_slash_confirm": false,
+    "remember_always_available": true
+  },
+  "allowlist": [
+    "execute a just-downloaded file",
+    "execute_code",
+    "hermes update (restarts gateway, kills running agents)",
+    "overwrite project env/config file",
+    "recursive delete",
+    "script execution via -e/-c flag",
+    "script execution via heredoc",
+    "sudo with combined-flag privilege escalation",
+    "sudo with privilege flag (stdin/askpass/shell/list)"
+  ],
+  "decision_log": "unknown"
+}
